@@ -3,23 +3,29 @@
 import SectionWrapper from "../layout/SectionWrapper";
 import { motion } from "framer-motion";
 import { LuDatabase, LuLayoutList, LuServer } from "react-icons/lu";
+import { techStack } from "@/data/techStack";
+import TechBadge from "../ui/TechBadge";
+import { Check } from "lucide-react";
 
 const skillCategories = [
   {
-    title: "Frontend",
-    icon: <LuLayoutList className="text-primary" />,
-    skills: ["React TS", "Next.js", "TailwindCSS", "Framer Motion", "Shadcnui"]
+    title: "Frontend et UI",
+    icon: <LuLayoutList className="text-primary text-xl" />,
+    category: "Frontend" as const,
+    description: "Architectures SPA/SSR modernes, design systems et interfaces hautement interactives.",
   },
   {
-    title: "Backend",
-    icon: <LuServer className="text-secondary" />,
-    skills: ["Node.js", "Express", "Prisma", "REST API", "Auth JWT"]
+    title: "Backend et Architecture API",
+    icon: <LuServer className="text-secondary text-xl" />,
+    category: "Backend" as const,
+    description: "Conception de serveurs robustes, API REST scalables et intégrations d'ORM.",
   },
   {
-    title: "Base de Données et Outils",
-    icon: <LuDatabase className="text-accent" />,
-    skills: ["PostgreSQL", "MySQL", "Git / GitHub", "Vercel", "Render", "Heroku"]
-  }
+    title: "Bases de Données et Outils",
+    icon: <LuDatabase className="text-accent text-xl" />,
+    category: "Database & Outils" as const,
+    description: "Modélisation de données relationnelles, versioning et déploiement cloud.",
+  },
 ];
 
 export default function SkillsSection() {
@@ -31,49 +37,70 @@ export default function SkillsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-3xl md:text-4xl font-bold mb-6 tracking-tight"
+          className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-white"
         >
-          Compétences et <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">Technologies</span>
+          Compétences & <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-accent">Technologies</span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-gray-400 text-lg"
+          className="text-gray-400 text-base"
         >
-          Voici les principales technologies que j'utilise pour concevoir des applications web modernes, performantes et scalables.
+          Voici une vue structurée de mes domaines d'expertise et des technologies que j'exploite au quotidien.
         </motion.p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8">
-        {skillCategories.map((cat, idx) => (
-          <motion.div
-            key={cat.title}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            whileHover={{ y: -6, scale: 1.01 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="p-8 rounded-xl bg-base-300/20 backdrop-blur-md border border-white/10 hover:border-primary/40 hover:bg-base-300/50 transition-all duration-200 cursor-default"
-          >
-            <div className="w-12 h-12 rounded-lg bg-base-300 flex items-center justify-center mb-6 shadow-inner">
-              {cat.icon}
-            </div>
-            <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-              {cat.title}
-              <span className="h-px grow bg-white/10"></span>
-            </h3>
-            <ul className="space-y-4">
-              {cat.skills.map((skill) => (
-                <li key={skill} className="flex items-center gap-3 text-gray-400 font-mono text-sm group">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary group-hover:bg-primary transition-colors"></span>
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
+      <div className="grid lg:grid-cols-3 gap-8">
+        {skillCategories.map((cat, idx) => {
+          const catTech = techStack.filter((t) => t.category === cat.category);
+
+          return (
+            <motion.div
+              key={cat.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.15 }}
+              className="p-8 rounded-xl bg-base-300/25 backdrop-blur-xl border border-white/10 flex flex-col justify-between group"
+            >
+              <div>
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 rounded-lg bg-base-300 border border-white/10 flex items-center justify-center">
+                    {cat.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-white group-hover:text-accent transition-colors">
+                      {cat.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="text-xs text-gray-400 leading-relaxed mb-6">
+                  {cat.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2.5">
+                  {catTech.map((tech) => (
+                    <TechBadge
+                      key={tech.name}
+                      name={tech.name}
+                      icon={tech.icon}
+                      color={tech.color}
+                      variant="compact"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between text-[14px] text-gray-400">
+                <span>{catTech.length} Technologies</span>
+                <span className="text-accent flex items-center gap-2">Stack Validée <Check size={18} /></span>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </SectionWrapper>
   );

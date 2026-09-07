@@ -61,4 +61,23 @@ export const projects: Project[] = [
     tech: ["Next.js","React TS", "Shadcn", "TailwindCSS", "Node.js", "NestJS", "Prisma", "PostgreSQL"],
     github: "https://github.com/ratefinjanahary/library-app-api.git"
   },
+  {
+    id: "pomodoro-app",
+    title: "Devpulse",
+    description: "Outil de suivi de productivité basé sur la méthode Pomodoro.",
+    longDescription: "Application de productivité permettant de gérer des sessions de travail et de repos selon la méthode Pomodoro. Inclut un tableau de bord avec statistiques détaillées, suivi des tâches accomplies et historique des sessions pour une meilleure gestion du temps.",
+    image: "",
+    gallery: [],
+    tech: ["Nextjs","React", "TS", "TailwindCSS", "Zustand", "FastAPI", "Python", "PostgreSQL", "JWT", "OAuth 2.0"],
+    github: "https://github.com/ratefinjanahary/devpulse-api.git"
+  },
+  {
+    id: "talk-to-talk",
+    title: "PressUp",
+    description: "App web push 2 talk pour parler à plusieurs utilisateurs sur la même fréquence.",
+    longDescription: "Application de communication en temps réel permettant à plusieurs utilisateurs de se connecter sur une même 'fréquence' pour échanger instantanément. Fonctionne comme un talkie-walkie moderne avec des salons vocaux et textuels, idéal pour les équipes, les gamers ou les communautés.",
+    image: "",
+    gallery: [],
+    tech: ["Nextjs","React", "TS", "TailwindCSS", "WebSocket", "Socket.io", "Node.js", "NestJS", "Redis"]
+  }
 ];

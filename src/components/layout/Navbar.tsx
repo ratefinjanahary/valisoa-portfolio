@@ -27,6 +27,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "Accueil", href: "#hero" },
     { name: "À propos", href: "#about" },
+    { name: "Stack", href: "#stack" },
     { name: "Projets", href: "#projects" },
     { name: "Compétences", href: "#skills" },
     { name: "Contact", href: "#contact" },
