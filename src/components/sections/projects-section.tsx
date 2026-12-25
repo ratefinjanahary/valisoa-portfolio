@@ -1,13 +1,13 @@
 "use client";
 
-import SectionWrapper from "../layout/SectionWrapper";
-import ProjectCard from "../projects/ProjectCard";
+import SectionWrapper from "../layout/section-wrapper";
+import ProjectCard from "../projects/project-card";
 import { projects } from "@/data/projects";
 import { motion } from "framer-motion";
 
 export default function ProjectsSection() {
   return (
-    <SectionWrapper id="projects" className="bg-base-100/30">
+    <SectionWrapper id="projects" className="bg-card/30">
       <div className="mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -15,12 +15,12 @@ export default function ProjectsSection() {
           viewport={{ once: true }}
           className="flex flex-col items-center text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 italic">
+          <h2 className="text-3xl md:text-4xl font-bold mb-3">
             Mes <span className="text-primary">Réalisations</span>
           </h2>
           <div className="h-1 w-20 bg-primary rounded-full mb-6"></div>
-          <p className="text-gray-400 max-w-2xl text-md">
-            Une sélection de projets où j'ai pu exprimer ma créativité technique et résoudre des problématiques complexes.
+          <p className="text-muted-foreground max-w-2xl text-md">
+            Une sélection de projets où j&apos;ai pu exprimer ma créativité technique et résoudre des problématiques complexes.
           </p>
         </motion.div>
       </div>

@@ -56,7 +56,7 @@ export default function TypingEffect({
       <motion.span
         animate={{ opacity: [0, 1, 0] }}
         transition={{ duration: 0.8, repeat: Infinity }}
-        className="inline-block w-[2px] h-[1em] bg-primary ml-1 align-middle"
+        className="inline-block w-0.5 h-[1em] bg-primary ml-1 align-middle"
       />
     </span>
   );

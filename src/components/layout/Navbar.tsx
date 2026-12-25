@@ -2,12 +2,62 @@
 
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { MdOutlineFileDownload } from "react-icons/md";
+import { Monitor, Moon, Settings, Sun, Menu, X } from "lucide-react";
+import { useTheme } from "next-themes";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useSyncExternalStore, useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const THEMES = ["light", "dark", "system"] as const;
+type ThemeOption = (typeof THEMES)[number];
+
+const THEME_OPTIONS: {
+  value: ThemeOption;
+  label: string;
+  icon: typeof Sun;
+}[] = [
+  { value: "light", label: "Clair", icon: Sun },
+  { value: "dark", label: "Sombre", icon: Moon },
+  { value: "system", label: "Système", icon: Monitor },
+];
+
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+const NAV_LINKS = [
+  { name: "Accueil", href: "#hero" },
+  { name: "À propos", href: "#about" },
+  { name: "Stack", href: "#stack" },
+  { name: "Projets", href: "#projects" },
+  { name: "Compétences", href: "#skills" },
+  { name: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState("#hero");
+  const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+  const currentTheme: ThemeOption = THEMES.includes(theme as ThemeOption)
+    ? (theme as ThemeOption)
+    : "system";
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -21,71 +71,116 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Souligner le lien de la section visible
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    NAV_LINKS.forEach(({ href }) => {
+      const section = document.querySelector(href);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   // Fermer le menu lors du changement de section (clic sur un lien)
   const closeMenu = () => setIsOpen(false);
 
-  const navLinks = [
-    { name: "Accueil", href: "#hero" },
-    { name: "À propos", href: "#about" },
-    { name: "Stack", href: "#stack" },
-    { name: "Projets", href: "#projects" },
-    { name: "Compétences", href: "#skills" },
-    { name: "Contact", href: "#contact" },
-  ];
 
   return (
     <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled || isOpen ? "py-4 bg-base-100/80 backdrop-blur-md shadow-lg" : "py-6 bg-transparent"}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled || isOpen ? "py-4 bg-background/80 backdrop-blur-md shadow-md" : "py-6 bg-transparent"}`}>
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <Link href="/" className="text-3xl font-bold text-primary tracking-wide">
-            V<span className="text-accent">alisoa</span>
-          </Link>
+          <div className="flex items-center gap-6 lg:gap-12">
+            <Link href="/" className="text-3xl font-bold text-primary tracking-wide">
+              Valisoa
+            </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
-                className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-widest"
-              >
-                {link.name}
-              </Link>
-            ))}
-            <a 
-              href="/diary-valisoa-cv.pdf" 
-              download="diary-valisoa-cv.pdf" 
-              className="btn btn-primary btn-soft gap-2 ml-4"
-            >
-              <MdOutlineFileDownload size={20} />Mon CV
-            </a>
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center gap-5 lg:gap-8">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  aria-current={active === link.href ? "location" : undefined}
+                  className="border-b-2 border-transparent py-1 text-sm font-medium transition-colors hover:text-primary aria-[current=location]:border-primary"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
           </div>
 
-          {/* Mobile Right Section */}
-          <div className="flex md:hidden items-center gap-2">
-            <a 
-              href="/diary-valisoa-cv.pdf" 
-              download="diary-valisoa-cv.pdf" 
-              className="btn btn-primary btn-circle shadow-md"
-              aria-label="Télécharger CV"
-            >
-              <MdOutlineFileDownload size={20} />
-            </a>
-            <button 
-              className="btn btn-ghost btn-circle text-primary"
+          <div className="flex items-center gap-2">
+            {/* Préférences : thème + CV */}
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-9 rounded-full"
+                    aria-label="Préférences"
+                  />
+                }
+              >
+                <Settings className="size-5" aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48 min-w-48">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Apparence</DropdownMenuLabel>
+                  <DropdownMenuRadioGroup
+                    value={mounted ? currentTheme : "system"}
+                    onValueChange={(value) => setTheme(value)}
+                  >
+                    {THEME_OPTIONS.map((option) => {
+                      const Icon = option.icon;
+                      return (
+                        <DropdownMenuRadioItem
+                          key={option.value}
+                          value={option.value}
+                        >
+                          <Icon aria-hidden="true" />
+                          {option.label}
+                        </DropdownMenuRadioItem>
+                      );
+                    })}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  render={
+                    <a
+                      href="/diary-valisoa-cv.pdf"
+                      download="diary-valisoa-cv.pdf"
+                    />
+                  }
+                >
+                  <MdOutlineFileDownload aria-hidden="true" />
+                  Télécharger mon CV
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Mobile Menu Button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-9 rounded-full md:hidden"
               onClick={() => setIsOpen(!isOpen)}
-              aria-label="Toggle Menu"
+              aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-expanded={isOpen}
             >
               {isOpen ? (
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <X />
               ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+                <Menu />
               )}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -115,13 +210,13 @@ export default function Navbar() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed bottom-0 left-0 right-0 z-70 bg-[#1a103d]/95 backdrop-blur-2xl border-t border-primary/30 p-8 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] md:hidden"
+              className="fixed bottom-0 left-0 right-0 z-70 bg-background/95 backdrop-blur-2xl border-t border-primary/30 p-8 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] md:hidden"
             >
               {/* Handle */}
-              <div className="w-12 h-1.5 bg-primary/30 rounded-full mx-auto mb-10" />
+              <div className="w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mb-10" />
               
               <ul className="flex flex-col gap-6 items-center">
-                {navLinks.map((link, index) => (
+                {NAV_LINKS.map((link, index) => (
                   <motion.li 
                     key={link.name}
                     initial={{ opacity: 0, y: 20 }}

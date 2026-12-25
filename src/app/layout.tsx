@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { Outfit, Fira_Code } from "next/font/google";
+import { Fira_Code } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import ThemeProvider from "@/components/theme-provider";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
+const satoshi = localFont({
+  src: "../../public/fonts/satoshi-variable.woff2",
+  variable: "--font-satoshi",
+  weight: "300 900",
+  display: "swap",
 });
 
 const firaCode = Fira_Code({
@@ -23,9 +27,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-theme="synthwave" className="scroll-smooth">
-      <body className={`${outfit.variable} ${firaCode.variable} font-sans antialiased`}>
-        {children}
+    <html lang="fr" suppressHydrationWarning className="scroll-smooth">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("intro-seen"))document.documentElement.dataset.introSeen=""}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className={`${satoshi.variable} ${firaCode.variable} font-sans antialiased`}>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

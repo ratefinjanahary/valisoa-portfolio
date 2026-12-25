@@ -1,6 +1,6 @@
 "use client";
 
-import SectionWrapper from "../layout/SectionWrapper";
+import SectionWrapper from "../layout/section-wrapper";
 import { motion } from "framer-motion";
 import { MapPin, GraduationCap } from "lucide-react";
 
@@ -15,9 +15,9 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-3xl md:text-5xl font-bold tracking-tight text-white"
+          className="text-3xl md:text-4xl font-bold tracking-tight text-foreground"
         >
-          Mon <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-secondary to-accent">Parcours et vision</span>
+          Mon <span className="text-primary">Parcours et vision</span>
         </motion.h2>
       </div>
 
@@ -31,31 +31,30 @@ export default function AboutSection() {
           className="w-full max-w-3xl flex justify-center"
         >
           <div className="relative group h-full w-full">
-            <div className="absolute -inset-1 bg-linear-to-r from-primary via-secondary to-accent rounded-3xl blur-lg opacity-25 group-hover:opacity-40 transition duration-700"></div>
-            <div className="relative glass-card rounded-3xl p-8 md:p-10 bg-base-300/40 backdrop-blur-xl border border-white/10 h-full flex flex-col justify-between">
+            <div className="relative rounded-2xl p-8 md:p-10 bg-card/40 backdrop-blur-xl border h-full flex flex-col justify-between">
 
               <div>
-                <h3 className="text-2xl md:text-3xl font-bold mb-6 tracking-tight text-white">
-                  Bonjour, je suis <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-accent">Valisoa</span>
+                <h3 className="text-2xl md:text-3xl font-bold mb-6 tracking-tight text-foreground">
+                  Bonjour, je suis <span className="text-primary">Diary Valisoa</span>
                 </h3>
                 
-                <p className="text-gray-300 leading-relaxed mb-5 text-base md:text-lg">
-                  Actuellement étudiant en <span className="text-accent font-semibold">L3 Informatique</span> (Parcours Génie Logiciel & Bases de Données - GBD) à l'ENI Fianarantsoa, je me passionne pour l'architecture logicielle et le développement web moderne.
+                <p className="text-muted-foreground leading-relaxed mb-5 text-base md:text-lg">
+                  Actuellement étudiant en <span className="text-primary font-semibold">L3 Informatique </span> Ingénierie Logicielle et Systèmes d'Information (ILSI) à l&apos;ENI Fianarantsoa, je me passionne pour l&apos;architecture logicielle et le développement web moderne.
                 </p>
                 
-                <p className="text-gray-300 leading-relaxed text-base mb-6">
+                <p className="text-muted-foreground leading-relaxed text-base mb-6">
                   Mon approche combine la rigueur de la modélisation de données avec une sensibilité esthétique poussée pour concevoir des applications fluides, intuitives et scalables.
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-base text-gray-400">
+              <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4 text-base text-muted-foreground">
                 <span className="flex items-center gap-2">
                   <MapPin size={20} /> 
                   Fianarantsoa, Madagascar
                 </span>
-                <span className="text-accent font-semibold flex items-center gap-2">
+                <span className="text-primary font-semibold flex items-center gap-2">
                   <GraduationCap size={20} />
-                  ENI - Parcours GBD
+                  ENI - Parcours ILSI
                   </span>
               </div>
             </div>
@@ -71,9 +70,9 @@ export default function AboutSection() {
           className="w-full max-w-3xl flex flex-col gap-4"
         >
           {/* Citation / Leitmotive */}
-          <div className="p-6 rounded-xl bg-base-300/10 backdrop-blur-md border border-white/10 relative overflow-hidden">
-            <p className="text-gray-200 text-sm leading-relaxed font-sans">
-              "Le code est ma toile, React mon pinceau. J'aime transformer des logiques complexes en interfaces élégantes et vivantes."
+          <div className="p-6 rounded-xl bg-muted/10 backdrop-blur-md border border-border relative overflow-hidden">
+            <p className="text-foreground/90 text-sm leading-relaxed font-sans">
+              &quot;Le code est ma toile, React mon pinceau. J&apos;aime transformer des logiques complexes en interfaces élégantes et vivantes.&quot;
             </p>
           </div>
         </motion.div>

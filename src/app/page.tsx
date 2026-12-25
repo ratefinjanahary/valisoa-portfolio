@@ -1,16 +1,18 @@
-import Navbar from "@/components/layout/Navbar";
-import ParticleBackground from "@/components/ui/ParticleBackground";
-import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
-import HeroSection from "@/components/sections/HeroSection";
-import AboutSection from "@/components/sections/AboutSection";
-import TechStackSection from "@/components/sections/TechStackSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import SkillsSection from "@/components/sections/SkillsSection";
-import ContactSection from "@/components/sections/ContactSection";
+import Navbar from "@/components/layout/navbar";
+import BookLoader from "@/components/ui/book-loader";
+import ParticleBackground from "@/components/ui/particle-background";
+import SmoothScrollProvider from "@/components/providers/smooth-scroll-provider";
+import HeroSection from "@/components/sections/hero-section";
+import AboutSection from "@/components/sections/about-section";
+import TechStackSection from "@/components/sections/tech-stack-section";
+import ProjectsSection from "@/components/sections/projects-section";
+import SkillsSection from "@/components/sections/skills-section";
+import ContactSection from "@/components/sections/contact-section";
 
 export default function Home() {
   return (
     <SmoothScrollProvider>
+      <BookLoader />
       <main className="relative min-h-screen">
         <Navbar />
         <ParticleBackground />

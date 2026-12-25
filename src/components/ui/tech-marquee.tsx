@@ -1,6 +1,6 @@
 "use client";
 
-import { techStack } from "@/data/techStack";
+import { techStack } from "@/data/tech-stack";
 import { motion } from "framer-motion";
 
 export default function TechMarquee() {
@@ -9,8 +9,8 @@ export default function TechMarquee() {
   return (
     <div className="w-full overflow-hidden py-6 relative select-none">
       {/* Masques en dégradé sur les bords pour un effet épuré */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 bg-linear-to-r from-[#1a103d] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 bg-linear-to-l from-[#1a103d] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-24 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
 
       <motion.div
         className="flex gap-4 w-max"
@@ -26,7 +26,7 @@ export default function TechMarquee() {
           return (
             <div
               key={`${tech.name}-${index}`}
-              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-base-300/30 border border-white/10 backdrop-blur-md transition-all duration-300 group cursor-default"
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-card/30 border border-border backdrop-blur-md transition-all duration-300 group cursor-default"
             >
               <div 
                 className="text-2xl transition-transform duration-300 group-hover:scale-120"
@@ -38,10 +38,10 @@ export default function TechMarquee() {
                 <Icon />
               </div>
               <div className="flex flex-col">
-                <span className="font-semibold text-sm text-white group-hover:text-accent transition-colors">
+                <span className="font-semibold text-sm text-foreground group-hover:text-accent transition-colors">
                   {tech.name}
                 </span>
-                <span className="text-[10px] text-gray-400 font-mono tracking-wider">
+                <span className="text-[10px] text-muted-foreground font-mono tracking-wider">
                   {tech.badgeTag}
                 </span>
               </div>
