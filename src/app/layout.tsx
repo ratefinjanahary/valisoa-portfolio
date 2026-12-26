@@ -3,6 +3,7 @@ import { Fira_Code } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import ThemeProvider from "@/components/theme-provider";
+import PortfolioChat from "@/components/portfolio-chat";
 
 const satoshi = localFont({
   src: "../../public/fonts/satoshi-variable.woff2",
@@ -36,7 +37,10 @@ export default function RootLayout({
         />
       </head>
       <body className={`${satoshi.variable} ${firaCode.variable} font-sans antialiased`}>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <PortfolioChat />
+        </ThemeProvider>
       </body>
     </html>
   );

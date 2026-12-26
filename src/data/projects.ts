@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   description: string;
   longDescription: string;
-  image: string;
+  image?: string;
   gallery?: string[];
   tech: string[];
   link?: string;
@@ -16,7 +16,6 @@ export const projects: Project[] = [
     title: "Instaplate",
     description: "Application de gestion de commandes avec logique de panier complexe.",
     longDescription: "Une solution complète pour restaurants incluant une gestion de panier dynamique, synchronisation en temps réel des commandes et un dashboard administrateur robuste. Développé avec React TS et une architecture Backend scalable.",
-    image: "",
     tech: ["React", "Zustand", "Express", "PostgreSQL"],
     github: "https://github.com/ratefinjanahary/resto-mgm-api.git",
   },
@@ -25,7 +24,6 @@ export const projects: Project[] = [
     title: "Lumina",
     description: "Outil d'analyse et de statistiques de vente à moyenne performance",
     longDescription: "Plateforme de visualisation de données transformant les chiffres bruts en insights exploitables. Utilise des graphiques interactifs pour suivre les performances commerciales en temps réel.",
-    image: "",
     tech: ["React", "TS", "Prisma", "Express", "PostgreSQL"],
     github: "https://github.com/ratefinjanahary/sales-mgm-api.git",
   },
@@ -64,5 +62,14 @@ export const projects: Project[] = [
     image: "",
     gallery: [],
     tech: ["Nextjs", "WebSocket", "Socket.io", "NestJS"]
+  },
+  {
+    id: "valiha-thesis",
+    title: "Valiha",
+    description: "Plateforme de valorisation et de recherche sémantique",
+    longDescription: "Plateforme de centralisation, d'indexation et de valorisation du patrimoine académique malgache pour le CIDST Tsimbazaza. Elle permet de collecter, organiser et rendre accessible l'ensemble des travaux de recherche et mémoires, tout en offrant une recherche sémantique avancée propulsée par l'IA pour faciliter l'exploration et la découverte.",
+    gallery: [],
+    tech: ["Next.js", "NestJS", "GoogleGenAI", "Prisma"],
+    github: "https://github.com/ratefinjanahary/valiha-memoire-api.git"
   }
 ];

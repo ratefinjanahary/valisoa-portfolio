@@ -63,14 +63,17 @@
   --shadow-offset-x: 0.25px;
   --shadow-offset-y: 1px;
   --letter-spacing: 0em;
+  --font-sans: Geist, sans-serif;
+  --font-mono: Geist Mono, monospace;
 }
 
 .dark {
-  --background: oklch(0 0 0);
   --foreground: oklch(0.9460 0 0);
-  --card: oklch(0.1450 0 0);
+  --background: oklch(0.1700 0 0);
+  --card: oklch(0.2050 0 0);
+  --popover: oklch(0.2050 0 0);
+  --sidebar: oklch(0.1700 0 0);
   --card-foreground: oklch(0.9460 0 0);
-  --popover: oklch(0.1450 0 0);
   --popover-foreground: oklch(0.9460 0 0);
   --primary: oklch(0.4600 0.2200 266);
   --primary-foreground: oklch(0.9850 0 0);
@@ -99,7 +102,7 @@
   --sidebar-border: oklch(0.2600 0 0);
   --sidebar-ring: oklch(0.4600 0.2200 266);
   --font-serif: Noto Serif Georgian, ui-serif, serif;
-  --radius: 0.5rem;
+  --radius: 0.5rem; 
   --shadow-x: 0px;
   --shadow-y: 0px;
   --shadow-blur: 3px;
@@ -118,6 +121,8 @@
   --shadow-offset-y: 1px;
   --letter-spacing: 0em;
   --spacing: 0.25rem;
+  --font-sans: Geist, sans-serif;
+  --font-mono: Geist Mono, monospace;
 }
 
 @theme inline {
@@ -158,10 +163,10 @@
   --font-mono: var(--font-fira-code), monospace;
   --font-serif: Noto Serif Georgian, ui-serif, serif;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) * 1.4);
 
   --shadow-2xs: var(--shadow-2xs);
   --shadow-xs: var(--shadow-xs);

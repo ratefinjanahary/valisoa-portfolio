@@ -2,27 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Pinyon_Script } from "next/font/google";
-
-const script = Pinyon_Script({ subsets: ["latin"], weight: "400" });
+import { EASE, Faces, Lines, paperLeft, paperRight, script } from "./diary-parts";
 
 const STORAGE_KEY = "intro-seen";
 const EXIT = 0.5; // s
 const TOTAL = 3; // s, sortie comprise
-const EASE = [0.65, 0, 0.35, 1] as const;
 
 // Une page par section du site
 const PAGES = ["À propos", "Stack", "Projets", "Compétences", "Contact"];
-
-function Lines() {
-  return (
-    <div className="mt-4 flex flex-col gap-3">
-      {[92, 78, 86, 64, 88, 52].map((w, i) => (
-        <span key={i} className="h-px bg-primary/30" style={{ width: `${w}%` }} />
-      ))}
-    </div>
-  );
-}
 
 type LeafProps = {
   delay: number;
@@ -45,16 +32,10 @@ function Leaf({ delay, duration, from, to, front, back }: LeafProps) {
         zIndex: { delay: delay + duration / 2, duration: 0 },
       }}
     >
-      <div className="absolute inset-0 backface-hidden">{front}</div>
-      <div className="absolute inset-0 backface-hidden transform-[rotateY(180deg)]">
-        {back}
-      </div>
+      <Faces front={front} back={back} />
     </motion.div>
   );
 }
-
-const paperRight = "h-full w-full rounded-r-md border border-border bg-card p-4";
-const paperLeft = "h-full w-full rounded-l-md border border-border bg-card p-4";
 
 export default function BookLoader() {
   const [visible, setVisible] = useState(true);

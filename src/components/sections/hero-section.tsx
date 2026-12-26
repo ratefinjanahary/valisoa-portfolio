@@ -1,15 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { projects } from "@/data/projects"; // adapte ce chemin
-import HeroIllustration from "./hero-illustration";
-
-const featured = ["restau-manager", "lumina", "bibli"].flatMap(
-  (id) => projects.find((p) => p.id === id) ?? []
-);
+import HeroDiary from "@/components/ui/hero-diary";
 
 export default function HeroSection() {
   return (
@@ -35,7 +29,7 @@ export default function HeroSection() {
           </div>
 
           <div className="flex justify-center lg:justify-end">
-            <HeroIllustration />
+            <HeroDiary />
           </div>
         </div>
       </motion.div>
