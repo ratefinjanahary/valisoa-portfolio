@@ -4,8 +4,11 @@ import SectionWrapper from "../layout/section-wrapper";
 import ProjectCard from "../projects/project-card";
 import { projects } from "@/data/projects";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 export default function ProjectsSection() {
+  const t = useTranslations("projectsSection");
+
   return (
     <SectionWrapper id="projects" className="bg-card/30">
       <div className="mb-16">
@@ -16,11 +19,13 @@ export default function ProjectsSection() {
           className="flex flex-col items-center text-center"
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-3">
-            Mes <span className="text-primary">Réalisations</span>
+            {t.rich("heading", {
+              accent: (chunks) => <span className="text-primary">{chunks}</span>,
+            })}
           </h2>
           <div className="h-1 w-20 bg-primary rounded-full mb-6"></div>
           <p className="text-muted-foreground max-w-2xl text-md">
-            Une sélection de projets où j&apos;ai pu exprimer ma créativité technique et résoudre des problématiques complexes.
+            {t("description")}
           </p>
         </motion.div>
       </div>

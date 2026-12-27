@@ -2,17 +2,12 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const THEMES = ["light", "dark", "system"] as const;
-
-const THEME_LABELS: Record<(typeof THEMES)[number], string> = {
-  light: "clair",
-  dark: "sombre",
-  system: "système",
-};
 
 const subscribe = () => () => {};
 const getClientSnapshot = () => true;
@@ -20,6 +15,7 @@ const getServerSnapshot = () => false;
 
 export default function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
+  const t = useTranslations("theme");
   const mounted = useSyncExternalStore(
     subscribe,
     getClientSnapshot,
@@ -58,8 +54,11 @@ export default function ThemeToggle({ className }: { className?: string }) {
       size="icon-sm"
       className={cn("text-primary", className)}
       onClick={() => setTheme(nextTheme)}
-      aria-label={`Thème ${THEME_LABELS[currentTheme]} — passer en thème ${THEME_LABELS[nextTheme]}`}
-      title={`Thème : ${THEME_LABELS[currentTheme]}`}
+      aria-label={t("switchLabel", {
+        current: t(currentTheme),
+        next: t(nextTheme),
+      })}
+      title={t("ariaLabel", { theme: t(currentTheme) })}
     >
       <Icon className="size-4" aria-hidden="true" />
     </Button>

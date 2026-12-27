@@ -1,0 +1,256 @@
+{
+  "metadata": {
+    "title": "Diary Valisoa",
+    "description": "Tandahidin’i Diary Valisoa, mpianatra taona fahatelo amin’ny Informatika ao amin’ny ENI Fianarantsoa."
+  },
+  "common": {
+    "previousSlide": "Sary teo aloha",
+    "nextSlide": "Sary manaraka",
+    "close": "Hidio"
+  },
+  "nav": {
+    "home": "Fandraisana",
+    "about": "Momba ahy",
+    "stack": "Stack",
+    "projects": "Tetikasa",
+    "skills": "Fahaizana",
+    "contact": "Fifandraisana",
+    "preferences": "Safidy",
+    "appearance": "Endrika",
+    "downloadCv": "Alao ny CV-ko",
+    "closeMenu": "Hidio ny menu",
+    "openMenu": "Sokafy ny menu",
+    "footerTagline": "Valisoa Portfolio — 2026"
+  },
+  "theme": {
+    "light": "Mazava",
+    "dark": "Maizina",
+    "system": "Rafitra",
+    "ariaLabel": "Endrika: {theme}",
+    "switchLabel": "Endrika {current} — mifindra amin’ny {next}"
+  },
+  "locales": {
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "mg": "Malagasy"
+  },
+  "localeSwitcher": {
+    "label": "Fiteny",
+    "ariaLabel": "Ovay ny fiteny"
+  },
+  "hero": {
+    "subtitle": "Mpamorona rindranasa, mpianatra taona fahatelo amin’ny Informatika ao amin’ny ENI Fianarantsoa. Manamboatra rindranasa maoderina sy haingana aho.",
+    "cta": "Jereo ny tetikasako"
+  },
+  "about": {
+    "heading": "Ny <accent>diaviko sy ny fikasako</accent>",
+    "greeting": "Miarahaba, izaho no <accent>Diary Valisoa</accent>",
+    "p1": "Mpianatra taona fahatelo amin’ny <accent>Informatika</accent>, sampana Injenieria Rindranasa sy Rafitra Fampahalalana (ILSI) ao amin’ny ENI Fianarantsoa aho ankehitriny. Te hanamboatra rindranasa sy hianatra lalina ny famolavolana rafitra ary ny fampandrosoana tranokala maoderina aho.",
+    "p2": "Ny fomba fiasako dia mampifangaro ny fahamarinan’ny famolavolana angona sy ny fahatsapana hatsarana mba hamoronana rindranasa malefaka, mora ampiasaina ary azo ampitomboina.",
+    "location": "Fianarantsoa, Madagascar",
+    "degree": "ENI - Sampana ILSI",
+    "quote": "“Ny kaody no lamba fandokoako, ny React no borosiko. Tiako ny mamadika lojika sarotra ho endrika tsara tarehy sy velona.”"
+  },
+  "stack": {
+    "heading": "Ny <accent>Stack Teknikako</accent>",
+    "description": "Ireo teknolojia sy fitaovana ampiasko isan’andro hamoronana tranokala feno, haingana ary azo ampitomboina.",
+    "all": "Rehetra",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databaseTools": "Tahiry & Fitaovana",
+    "carouselLabel": "Teknolojia"
+  },
+  "techStack": {
+    "items": {
+      "nextjs": {
+        "badgeTag": "Framework Fullstack",
+        "description": "App Router, SSR & Server Actions ho an’ny rindranasa haingana."
+      },
+      "react": {
+        "badgeTag": "UI Library",
+        "description": "Famolavolana endrika miandalana sy mavitrika."
+      },
+      "typescript": {
+        "badgeTag": "Fiteny",
+        "description": "Fampandrosoana voafaritra karazana ho kaody azo itokisana."
+      },
+      "tailwindcss": {
+        "badgeTag": "Styling",
+        "description": "Fandrafetana utility-first sy mifanaraka amin’ny efijery."
+      },
+      "framer-motion": {
+        "badgeTag": "Animasiôna",
+        "description": "Animasiôna malefaka sy fiovana manintona."
+      },
+      "shadcn-ui": {
+        "badgeTag": "UI Components",
+        "description": "Ireo singa azo idirana, tsara tarehy ary azo ampiasaina indray."
+      },
+      "zustand": {
+        "badgeTag": "State Management",
+        "description": "Fitantanana ny toetry ny fampiharana tsy misy boileplate."
+      },
+      "nodejs": {
+        "badgeTag": "Runtime",
+        "description": "Tontolo fiasana haingana sy mahomby."
+      },
+      "express": {
+        "badgeTag": "API REST",
+        "description": "Mpizara HTTP sy rafitra API miandalana."
+      },
+      "nestjs": {
+        "badgeTag": "Backend Framework",
+        "description": "Rafitra orinasa miandalana sy azo ampitomboina."
+      },
+      "prisma": {
+        "badgeTag": "ORM TS",
+        "description": "Fangatahana angona voafaritra karazana sy fifindra-monina tsotra."
+      },
+      "postgresql": {
+        "badgeTag": "Tahiry angona",
+        "description": "SGBD relational matanjaka sy voaomana ho an’ny SQL."
+      },
+      "mysql": {
+        "badgeTag": "Tahiry angona",
+        "description": "Fitantanana sy famolavolana angona relational."
+      },
+      "git": {
+        "badgeTag": "Versioning",
+        "description": "Fitantanana ny dikan’ny kaody sy fiaraha-miasa."
+      },
+      "vercel": {
+        "badgeTag": "Fampiantranoana",
+        "description": "Fampisehoana mitohy sy fotodrafitrasa Cloud."
+      }
+    }
+  },
+  "projectsSection": {
+    "heading": "Ireo <accent>zava-bita</accent>",
+    "description": "Safidy tetikasa nanehoako ny fahaizako teknika sy nandreseko olana sarotra."
+  },
+  "projects": {
+    "previewUnavailable": "Tsy misy topi-maso",
+    "githubLabel": "Jereo ny tahirim-baovao GitHub an’i {title}",
+    "linkLabel": "Jereo ny tranokalan’i {title}",
+    "details": "Antsipiriany →",
+    "galleryTitle": "{title} - Galerie",
+    "closeGallery": "Hidio ny galerie",
+    "screenshotAlt": "{title} sary efijery {index}",
+    "noImages": "Tsy mbola misy ny sary an’ity tetikasa ity.",
+    "aboutProject": "Momba ny tetikasa",
+    "items": {
+      "restau-manager": {
+        "description": "Rindranasa fitantanana baiko misy lojika harona sarotra.",
+        "longDescription": "Vahaolana feno ho an’ny trano fisakafoanana: fitantanana harona mavitrika, fampifanaraka baiko amin’ny fotoana tena izy ary tabilao fitantanana matanjaka. Namboarina tamin’ny React TS sy rafitra Backend azo ampitomboina."
+      },
+      "lumina": {
+        "description": "Fitaovana fandalinana sy antontan’isa varotra",
+        "longDescription": "Sehatra fampisehoana angona mamadika isa tsy voalamina ho fanazavana azo ampiharina. Mampiasa tabilao mavitrika hanarahana ny zava-bitan’ny varotra amin’ny fotoana tena izy."
+      },
+      "bibli": {
+        "description": "Rafitra marani-tsaina hitantanana tranomboky.",
+        "longDescription": "Fitantanana tsotra ny famindrana, famerenana ary ny fitanana boky. Misy milina fikarohana haingana sy fitantanana amin’ny antsipiriany ny mpampiasa sy ny tahiry."
+      },
+      "pomodoro-app": {
+        "description": "Fitaovana fanaraha-maso ny fahombiazana mifototra amin’ny fomba Pomodoro.",
+        "longDescription": "Rindranasa fanatsarana fahombiazana hitantanana fotoana fiasana sy fialan-tsasatra araka ny fomba Pomodoro. Misy tabilao misy antontan’isa amin’ny antsipiriany, fanarahana ny asa vita ary tantaran’ny session."
+      },
+      "talk-to-talk": {
+        "description": "Tranokala push-to-talk hiresaka amin’ny mpampiasa maro amin’ny onja iray.",
+        "longDescription": "Rindranasa fifandraisana amin’ny fotoana tena izy ahafahan’ny mpampiasa maro mifandray amin’ny “onja” iray ary mifanakalo haingana. Miasa toy ny talkie-walkie maoderina misy efitrano feo sy soratra, mety ho an’ny ekipa, mpilalao lalao na fiaraha-monina."
+      },
+      "valiha-thesis": {
+        "description": "Sehatra fanomezana lanja sy fikarohana semantika amin’ny asa akademika",
+        "longDescription": "Sehatra fanangonana, fanondroana ary fanomezana lanja ny lova akademikan’i Madagasikara ho an’ny CIDST Tsimbazaza. Ahafahany manangona, mandamina ary manao azo idirana ny asa fikarohana sy memoir rehetra, sady manolotra fikarohana semantika mandroso entin’ny AI hanamorana ny fikarohana sy ny fahitana zava-baovao."
+      }
+    }
+  },
+  "skills": {
+    "heading": "Fahaizana sy <accent>Teknolojia</accent>",
+    "description": "Topi-maso voarindra amin’ny sehatra manokana sy teknolojia ampiasko isan’andro.",
+    "count": "Teknolojia {count}",
+    "validated": "Stack voamarina",
+    "categories": {
+      "frontend": {
+        "title": "Frontend sy UI",
+        "description": "Rafitra SPA/SSR maoderina, rafitra famolavolana ary endrika mavitrika indrindra."
+      },
+      "backend": {
+        "title": "Backend sy Rafitra API",
+        "description": "Famolavolana mpizara matanjaka, API REST azo ampitomboina ary fampifandraisana ORM."
+      },
+      "database": {
+        "title": "Tahiry angona sy Fitaovana",
+        "description": "Famolavolana angona relational, fandrindrana dika ary fampisehoana amin’ny cloud."
+      }
+    }
+  },
+  "contact": {
+    "heading": "Andao hiresaka <accent>kaody</accent>",
+    "description": "Manana tetikasa ao an-tsaina ianao sa te hiresaka teknika fotsiny? Aza misalasala mandefa hafatra amiko!",
+    "name": "Anarana",
+    "email": "Mailaka",
+    "message": "Hafatra",
+    "submit": "Alefa",
+    "sending": "Mandefa...",
+    "success": "Voalefa soa aman-tsara ny hafatra!",
+    "error": "Nisy olana nandritra ny fandefasana."
+  },
+  "footer": {
+    "copyright": "© {year} VALISOA | VITA AMIN’NY FITIAVANA"
+  },
+  "loader": {
+    "pageAbout": "Momba ahy",
+    "pageStack": "Stack",
+    "pageProjects": "Tetikasa",
+    "pageSkills": "Fahaizana",
+    "pageContact": "Fifandraisana",
+    "welcome": "Tongasoa",
+    "dearDiary": "Ry tian’ny diary,",
+    "belongsTo": "An’ity olona ity ity diary ity:",
+    "skip": "Hitsamboka"
+  },
+  "heroDiary": {
+    "ariaLabel": "Diary mampihetsi-pehy ny tetikasako: {projects}",
+    "captions": {
+      "lumina": "Grafikan’ny varotra",
+      "restau-manager": "Taratasin’ny baiko",
+      "bibli": "Boky eo amin’ny talantalana",
+      "pomodoro-app": "Sesso Pomodoro",
+      "talk-to-talk": "Talkie-walkie an-tserasera",
+      "valiha-thesis": "Fikarohana amin’ny memoir"
+    }
+  },
+  "chat": {
+    "welcome": "Miarahaba, izaho no mpanampy virtoaly an’i Diary Valisoa. Anontanio ahy momba ny diaviny, ny fahaizany, ny tetikasany na ny fomba hifandraisana aminy.",
+    "suggestions": {
+      "stack": "Inona ny stack lehibenao?",
+      "project": "Lazao amiko ny tetikasa malaza anao",
+      "contact": "Ahoana no ahafahako mifandray aminao?"
+    },
+    "errors": {
+      "tooManyRequests": "Be loatra ny fangatahana azon’ny mpanampy amin’izao fotoana izao. Andramo indray avy eo kely.",
+      "badRequest": "Tsy afaka nofakafakaina ny hafatrao. Hamarino ny halavany (500 litera farafahabetsany) ary andramo indray.",
+      "server": "Tsy misy vonjimaika ny mpanampy. Andramo indray aoriana.",
+      "generic": "Nisy olana tamin’ny valiny. Andramo indray.",
+      "tooLong": "Tsy tokony mihoatra ny 500 litera ny hafatrao.",
+      "emptyResponse": "Tsy nandefa valiny ny mpanampy. Andramo indray.",
+      "noAnswer": "Tsy afaka namaly ny mpanampy. Andramo indray.",
+      "network": "Tsy tafatratra ny mpanampy. Hamarino ny fifandraisanao ary andramo indray."
+    },
+    "virtualAssistantLabel": "Mpanampy virtoaly an’i Diary Valisoa",
+    "assistantOfDiary": "Mpanampin’i Diary",
+    "streaming": "Mamaly...",
+    "aiAssistant": "Mpanampy AI",
+    "reset": "Avereno ny resaka",
+    "conversation": "Resaka",
+    "writing": "Manoratra valiny ny mpanampy",
+    "quickQuestions": "Fanontaniana haingana",
+    "placeholder": "Soraty ny hafatrao...",
+    "inputLabel": "Ny hafatrao",
+    "send": "Alefa ny hafatra",
+    "close": "Hidio ny mpanampy virtoaly",
+    "open": "Sokafy ny mpanampy virtoaly"
+  }
+}

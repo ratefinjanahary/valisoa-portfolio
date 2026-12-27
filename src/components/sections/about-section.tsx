@@ -3,8 +3,10 @@
 import SectionWrapper from "../layout/section-wrapper";
 import { motion } from "framer-motion";
 import { MapPin, GraduationCap } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function AboutSection() {
+  const t = useTranslations("about");
 
   return (
     <SectionWrapper id="about">
@@ -17,7 +19,9 @@ export default function AboutSection() {
           transition={{ duration: 0.5 }}
           className="text-3xl md:text-4xl font-bold tracking-tight text-foreground"
         >
-          Mon <span className="text-primary">Parcours et vision</span>
+          {t.rich("heading", {
+            accent: (chunks) => <span className="text-primary">{chunks}</span>,
+          })}
         </motion.h2>
       </div>
 
@@ -35,26 +39,32 @@ export default function AboutSection() {
 
               <div>
                 <h3 className="text-2xl md:text-3xl font-bold mb-6 tracking-tight text-foreground">
-                  Bonjour, je suis <span className="text-primary">Diary Valisoa</span>
+                  {t.rich("greeting", {
+                    accent: (chunks) => <span className="text-primary">{chunks}</span>,
+                  })}
                 </h3>
                 
                 <p className="text-muted-foreground leading-relaxed mb-5 text-base md:text-lg">
-                  Actuellement étudiant en <span className="text-primary font-semibold">L3 Informatique </span> Ingénierie Logicielle et Systèmes d'Information (ILSI) à l&apos;ENI Fianarantsoa, je me passionne pour l&apos;architecture logicielle et le développement web moderne.
+                  {t.rich("p1", {
+                    accent: (chunks) => (
+                      <span className="text-primary font-semibold">{chunks}</span>
+                    ),
+                  })}
                 </p>
                 
                 <p className="text-muted-foreground leading-relaxed text-base mb-6">
-                  Mon approche combine la rigueur de la modélisation de données avec une sensibilité esthétique poussée pour concevoir des applications fluides, intuitives et scalables.
+                  {t("p2")}
                 </p>
               </div>
 
               <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4 text-base text-muted-foreground">
                 <span className="flex items-center gap-2">
                   <MapPin size={20} /> 
-                  Fianarantsoa, Madagascar
+                  {t("location")}
                 </span>
                 <span className="text-primary font-semibold flex items-center gap-2">
                   <GraduationCap size={20} />
-                  ENI - Parcours ILSI
+                  {t("degree")}
                   </span>
               </div>
             </div>
@@ -72,7 +82,7 @@ export default function AboutSection() {
           {/* Citation / Leitmotive */}
           <div className="p-6 rounded-xl bg-muted/10 backdrop-blur-md border border-border relative overflow-hidden">
             <p className="text-foreground/90 text-sm leading-relaxed font-sans">
-              &quot;Le code est ma toile, React mon pinceau. J&apos;aime transformer des logiques complexes en interfaces élégantes et vivantes.&quot;
+              {t("quote")}
             </p>
           </div>
         </motion.div>

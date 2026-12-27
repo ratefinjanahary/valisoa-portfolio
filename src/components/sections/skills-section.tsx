@@ -2,6 +2,7 @@
 
 import SectionWrapper from "../layout/section-wrapper";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { LuDatabase, LuLayoutList, LuServer } from "react-icons/lu";
 import { techStack } from "@/data/tech-stack";
 import TechBadge from "../ui/tech-badge";
@@ -9,26 +10,25 @@ import { Check } from "lucide-react";
 
 const skillCategories = [
   {
-    title: "Frontend et UI",
+    key: "frontend",
     icon: <LuLayoutList className="text-primary text-xl" />,
     category: "Frontend" as const,
-    description: "Architectures SPA/SSR modernes, design systems et interfaces hautement interactives.",
   },
   {
-    title: "Backend et Architecture API",
+    key: "backend",
     icon: <LuServer className="text-primary text-xl" />,
     category: "Backend" as const,
-    description: "Conception de serveurs robustes, API REST scalables et intégrations d'ORM.",
   },
   {
-    title: "Bases de Données et Outils",
+    key: "database",
     icon: <LuDatabase className="text-primary text-xl" />,
     category: "Database & Outils" as const,
-    description: "Modélisation de données relationnelles, versioning et déploiement cloud.",
   },
 ];
 
 export default function SkillsSection() {
+  const t = useTranslations("skills");
+
   return (
     <SectionWrapper id="skills">
       <div className="text-center mb-16 max-w-2xl mx-auto">
@@ -39,7 +39,9 @@ export default function SkillsSection() {
           transition={{ duration: 0.5 }}
           className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground"
         >
-          Compétences et <span className="text-primary">Technologies</span>
+          {t.rich("heading", {
+            accent: (chunks) => <span className="text-primary">{chunks}</span>,
+          })}
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -48,7 +50,7 @@ export default function SkillsSection() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-muted-foreground text-base"
         >
-          Voici une vue structurée de mes domaines d&apos;expertise et des technologies que j&apos;exploite au quotidien.
+          {t("description")}
         </motion.p>
       </div>
 
@@ -58,7 +60,7 @@ export default function SkillsSection() {
 
           return (
             <motion.div
-              key={cat.title}
+              key={cat.key}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -72,19 +74,19 @@ export default function SkillsSection() {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                      {cat.title}
+                      {t(`categories.${cat.key}.title`)}
                     </h3>
                   </div>
                 </div>
 
                 <p className="text-xs text-muted-foreground leading-relaxed mb-6">
-                  {cat.description}
+                  {t(`categories.${cat.key}.description`)}
                 </p>
 
                 <div className="flex flex-wrap gap-2.5">
                   {catTech.map((tech) => (
                     <TechBadge
-                      key={tech.name}
+                      key={tech.id}
                       name={tech.name}
                       icon={tech.icon}
                       color={tech.color}
@@ -95,8 +97,10 @@ export default function SkillsSection() {
               </div>
 
               <div className="mt-8 pt-4 border-t border-border flex items-center justify-between text-[14px] text-muted-foreground">
-                <span>{catTech.length} Technologies</span>
-                <span className="text-green-500 flex items-center gap-2">Stack Validée <Check size={18} /></span>
+                <span>{t("count", { count: catTech.length })}</span>
+                <span className="text-green-500 flex items-center gap-2">
+                  {t("validated")} <Check size={18} />
+                </span>
               </div>
             </motion.div>
           );

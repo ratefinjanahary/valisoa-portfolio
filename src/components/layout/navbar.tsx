@@ -4,9 +4,11 @@ import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { Monitor, Moon, Settings, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useSyncExternalStore, useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import LocaleSwitcher from "@/components/layout/locale-switcher";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,12 +26,11 @@ type ThemeOption = (typeof THEMES)[number];
 
 const THEME_OPTIONS: {
   value: ThemeOption;
-  label: string;
   icon: typeof Sun;
 }[] = [
-  { value: "light", label: "Clair", icon: Sun },
-  { value: "dark", label: "Sombre", icon: Moon },
-  { value: "system", label: "Système", icon: Monitor },
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
+  { value: "system", icon: Monitor },
 ];
 
 const subscribe = () => () => {};
@@ -37,19 +38,21 @@ const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 const NAV_LINKS = [
-  { name: "Accueil", href: "#hero" },
-  { name: "À propos", href: "#about" },
-  { name: "Stack", href: "#stack" },
-  { name: "Projets", href: "#projects" },
-  { name: "Compétences", href: "#skills" },
-  { name: "Contact", href: "#contact" },
-];
+  { key: "home", href: "#hero" },
+  { key: "about", href: "#about" },
+  { key: "stack", href: "#stack" },
+  { key: "projects", href: "#projects" },
+  { key: "skills", href: "#skills" },
+  { key: "contact", href: "#contact" },
+] as const;
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("#hero");
   const { theme, setTheme } = useTheme();
+  const t = useTranslations("nav");
+  const tTheme = useTranslations("theme");
   const mounted = useSyncExternalStore(
     subscribe,
     getClientSnapshot,
@@ -104,18 +107,20 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-5 lg:gap-8">
               {NAV_LINKS.map((link) => (
                 <Link
-                  key={link.name}
+                  key={link.key}
                   href={link.href}
                   aria-current={active === link.href ? "location" : undefined}
                   className="border-b-2 border-transparent py-1 text-sm font-medium transition-colors hover:text-primary aria-[current=location]:border-primary"
                 >
-                  {link.name}
+                  {t(link.key)}
                 </Link>
               ))}
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
+            <LocaleSwitcher />
+
             {/* Préférences : thème + CV */}
             <DropdownMenu>
               <DropdownMenuTrigger
@@ -124,7 +129,7 @@ export default function Navbar() {
                     variant="ghost"
                     size="icon"
                     className="size-9 rounded-full"
-                    aria-label="Préférences"
+                    aria-label={t("preferences")}
                   />
                 }
               >
@@ -132,7 +137,7 @@ export default function Navbar() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48 min-w-48">
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Apparence</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("appearance")}</DropdownMenuLabel>
                   <DropdownMenuRadioGroup
                     value={mounted ? currentTheme : "system"}
                     onValueChange={(value) => setTheme(value)}
@@ -145,7 +150,7 @@ export default function Navbar() {
                           value={option.value}
                         >
                           <Icon aria-hidden="true" />
-                          {option.label}
+                          {tTheme(option.value)}
                         </DropdownMenuRadioItem>
                       );
                     })}
@@ -161,7 +166,7 @@ export default function Navbar() {
                   }
                 >
                   <MdOutlineFileDownload aria-hidden="true" />
-                  Télécharger mon CV
+                  {t("downloadCv")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -172,7 +177,7 @@ export default function Navbar() {
               size="icon"
               className="size-9 rounded-full md:hidden"
               onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-label={isOpen ? t("closeMenu") : t("openMenu")}
               aria-expanded={isOpen}
             >
               {isOpen ? (
@@ -218,7 +223,7 @@ export default function Navbar() {
               <ul className="flex flex-col gap-6 items-center">
                 {NAV_LINKS.map((link, index) => (
                   <motion.li 
-                    key={link.name}
+                    key={link.key}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
@@ -229,14 +234,14 @@ export default function Navbar() {
                       onClick={closeMenu}
                       className="text-lg font-bold hover:text-primary transition-all py-2 block uppercase tracking-widest"
                     >
-                      {link.name}
+                      {t(link.key)}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
 
               <div className="mt-12 text-center text-sm opacity-50 tracking-widest">
-                Valisoa Portfolio — 2026
+                {t("footerTagline")}
               </div>
             </motion.div>
           </>

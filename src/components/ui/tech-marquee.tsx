@@ -2,8 +2,10 @@
 
 import { techStack } from "@/data/tech-stack";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 export default function TechMarquee() {
+  const t = useTranslations("techStack");
   const items = [...techStack, ...techStack];
 
   return (
@@ -42,7 +44,7 @@ export default function TechMarquee() {
                   {tech.name}
                 </span>
                 <span className="text-[10px] text-muted-foreground font-mono tracking-wider">
-                  {tech.badgeTag}
+                  {t(`items.${tech.id}.badgeTag`)}
                 </span>
               </div>
             </div>

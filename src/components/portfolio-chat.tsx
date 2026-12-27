@@ -10,6 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import {
   AlertCircle,
   LoaderCircle,
@@ -35,22 +36,21 @@ type ApiMessage = {
   content: string;
 };
 
+type ChatErrorKey =
+  | "tooManyRequests"
+  | "badRequest"
+  | "server"
+  | "generic"
+  | "tooLong"
+  | "emptyResponse"
+  | "noAnswer"
+  | "network";
+
 const MAX_MESSAGE_LENGTH = 500;
 const COUNTER_THRESHOLD = 400;
 const WELCOME_ID = "welcome";
 
-const WELCOME_MESSAGE: ChatMessage = {
-  id: WELCOME_ID,
-  role: "assistant",
-  content:
-    "Bonjour, je suis l'assistant virtuel de Diary Valisoa. Posez-moi une question sur son parcours, ses compétences, ses projets ou sa façon de le contacter.",
-};
-
-const SUGGESTIONS = [
-  "Quelle est ta stack principale ?",
-  "Parle-moi de ton projet phare",
-  "Comment te contacter ?",
-] as const;
+const SUGGESTION_KEYS = ["stack", "project", "contact"] as const;
 
 const REVEAL_PATTERNS = [
   /^(?:\s*\S+)/,
@@ -58,17 +58,11 @@ const REVEAL_PATTERNS = [
   /^(?:\s*\S+){1,5}/,
 ] as const;
 
-function getFriendlyError(status: number): string {
-  if (status === 429) {
-    return "L'assistant reçoit trop de demandes pour le moment. Merci de réessayer dans quelques instants.";
-  }
-  if (status === 400) {
-    return "Votre message n'a pas pu être traité. Vérifiez sa longueur (500 caractères maximum) et réessayez.";
-  }
-  if (status >= 500) {
-    return "L'assistant est momentanément indisponible. Merci de réessayer plus tard.";
-  }
-  return "Une erreur est survenue lors de la réponse. Merci de réessayer.";
+function getFriendlyError(status: number): ChatErrorKey {
+  if (status === 429) return "tooManyRequests";
+  if (status === 400) return "badRequest";
+  if (status >= 500) return "server";
+  return "generic";
 }
 
 function nextRevealPiece(pending: string): string {
@@ -83,11 +77,14 @@ function nextRevealPiece(pending: string): string {
 }
 
 export default function PortfolioChat() {
+  const t = useTranslations("chat");
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [
+    { id: WELCOME_ID, role: "assistant", content: "" },
+  ]);
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ChatErrorKey | null>(null);
   const reduceMotion = useReducedMotion();
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -161,7 +158,7 @@ export default function PortfolioChat() {
       rafRef.current = null;
     }
     setIsStreaming(false);
-    setMessages([WELCOME_MESSAGE]);
+    setMessages([{ id: WELCOME_ID, role: "assistant", content: "" }]);
     setInput("");
     setError(null);
     textareaRef.current?.focus();
@@ -172,7 +169,7 @@ export default function PortfolioChat() {
     if (!content || streamingRef.current) return;
 
     if (content.length > MAX_MESSAGE_LENGTH) {
-      setError("Votre message ne doit pas dépasser 500 caractères.");
+      setError("tooLong");
       return;
     }
 
@@ -222,26 +219,26 @@ export default function PortfolioChat() {
       }
     };
 
-    const endStreaming = (errorMessage?: string) => {
+    const endStreaming = (errorKey?: ChatErrorKey) => {
       if (!isCurrent()) return;
       clearAnimation();
       streamingRef.current = false;
       setIsStreaming(false);
       abortRef.current = null;
 
-      if (errorMessage) {
+      if (errorKey) {
         setMessages((previous) =>
           previous.filter(
             (item) =>
               item.id !== assistantId || item.content.trim().length > 0,
           ),
         );
-        setError(errorMessage);
+        setError(errorKey);
       } else if (!hasContent) {
         setMessages((previous) =>
           previous.filter((item) => item.id !== assistantId),
         );
-        setError("L'assistant n'a pas renvoyé de réponse. Merci de réessayer.");
+        setError("emptyResponse");
       }
 
       textareaRef.current?.focus();
@@ -299,7 +296,7 @@ export default function PortfolioChat() {
       }
 
       if (!response.body) {
-        endStreaming("L'assistant n'a pas pu répondre. Merci de réessayer.");
+        endStreaming("noAnswer");
         return;
       }
 
@@ -327,9 +324,7 @@ export default function PortfolioChat() {
       }
     } catch {
       if (!isCurrent()) return;
-      endStreaming(
-        "Impossible de joindre l'assistant. Vérifiez votre connexion et réessayez.",
-      );
+      endStreaming("network");
     }
   };
 
@@ -373,7 +368,7 @@ export default function PortfolioChat() {
             key="portfolio-chat-panel"
             id="portfolio-chat-panel"
             role="dialog"
-            aria-label="Assistant virtuel de Diary Valisoa"
+            aria-label={t("virtualAssistantLabel")}
             data-lenis-prevent
             initial={
               reduceMotion
@@ -394,10 +389,10 @@ export default function PortfolioChat() {
                 </div>
                 <div className="min-w-0">
                   <h2 className="truncate text-sm font-semibold">
-                    Assistant de Diary
+                    {t("assistantOfDiary")}
                   </h2>
                   <p className="truncate text-xs text-muted-foreground">
-                    {isStreaming ? "Réponse en cours..." : "Assistant IA"}
+                    {isStreaming ? t("streaming") : t("aiAssistant")}
                   </p>
                 </div>
               </div>
@@ -405,8 +400,8 @@ export default function PortfolioChat() {
                 type="button"
                 onClick={resetConversation}
                 disabled={!canReset}
-                aria-label="Réinitialiser la conversation"
-                title="Réinitialiser la conversation"
+                aria-label={t("reset")}
+                title={t("reset")}
                 className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40"
               >
                 <RotateCcw className="size-4" aria-hidden="true" />
@@ -417,15 +412,18 @@ export default function PortfolioChat() {
               ref={scrollRef}
               role="log"
               aria-live="polite"
-              aria-label="Conversation"
+              aria-label={t("conversation")}
               tabIndex={0}
               className="flex-1 space-y-4 overflow-y-auto overscroll-contain bg-muted/30 px-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/30"
             >
               {messages.map((message) => {
                 const isUser = message.role === "user";
+                const isWelcome = message.id === WELCOME_ID;
                 const isLast = message.id === lastMessageId;
+                const messageContent = isWelcome ? t("welcome") : message.content;
                 const showTyping =
                   !isUser &&
+                  !isWelcome &&
                   message.content.length === 0 &&
                   isStreaming &&
                   isLast;
@@ -460,7 +458,7 @@ export default function PortfolioChat() {
                           role="status"
                         >
                           <span className="sr-only">
-                            L&apos;assistant rédige une réponse
+                            {t("writing")}
                           </span>
                           {[0, 1, 2].map((index) => (
                             <span
@@ -474,7 +472,7 @@ export default function PortfolioChat() {
                       ) : (
                         <>
                           <span className="whitespace-pre-wrap wrap-break-word">
-                            {message.content}
+                            {messageContent}
                           </span>
                           {!isUser && isStreaming && isLast && (
                             <span
@@ -492,24 +490,27 @@ export default function PortfolioChat() {
               {showSuggestions && (
                 <div className="space-y-2 pt-1">
                   <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                    Questions rapides
+                    {t("quickQuestions")}
                   </p>
                   <div className="flex flex-col gap-2">
-                    {SUGGESTIONS.map((question) => (
-                      <button
-                        key={question}
-                        type="button"
-                        onClick={() => void sendMessage(question)}
-                        disabled={isStreaming}
-                        className="group flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
-                      >
-                        <span>{question}</span>
-                        <Redo2
-                          className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    ))}
+                    {SUGGESTION_KEYS.map((key) => {
+                      const question = t(`suggestions.${key}`);
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => void sendMessage(question)}
+                          disabled={isStreaming}
+                          className="group flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+                        >
+                          <span>{question}</span>
+                          <Redo2
+                            className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -523,7 +524,7 @@ export default function PortfolioChat() {
                     className="mt-0.5 size-4 shrink-0"
                     aria-hidden="true"
                   />
-                  <p>{error}</p>
+                  <p>{t(`errors.${error}`)}</p>
                 </div>
               )}
             </div>
@@ -541,15 +542,15 @@ export default function PortfolioChat() {
                   rows={1}
                   maxLength={MAX_MESSAGE_LENGTH}
                   enterKeyHint="send"
-                  placeholder="Écrivez votre message..."
-                  aria-label="Votre message"
+                  placeholder={t("placeholder")}
+                  aria-label={t("inputLabel")}
                   className="max-h-28 min-h-9 flex-1 resize-none bg-transparent py-2 text-sm leading-5 text-foreground outline-none placeholder:text-muted-foreground"
                 />
                 <button
                   type="submit"
                   disabled={isStreaming || input.trim().length === 0}
                   aria-label={
-                    isStreaming ? "Réponse en cours" : "Envoyer le message"
+                    isStreaming ? t("streaming") : t("send")
                   }
                   className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -588,8 +589,8 @@ export default function PortfolioChat() {
         onClick={toggleChat}
         aria-label={
           isOpen
-            ? "Fermer l'assistant virtuel"
-            : "Ouvrir l'assistant virtuel"
+            ? t("close")
+            : t("open")
         }
         aria-expanded={isOpen}
         aria-controls={isOpen ? "portfolio-chat-panel" : undefined}

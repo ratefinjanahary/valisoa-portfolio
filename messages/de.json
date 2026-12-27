@@ -1,0 +1,256 @@
+{
+  "metadata": {
+    "title": "Diary Valisoa",
+    "description": "Portfolio von Diary Valisoa, Informatikstudent im dritten Jahr an der ENI Fianarantsoa."
+  },
+  "common": {
+    "previousSlide": "Vorherige Folie",
+    "nextSlide": "Nächste Folie",
+    "close": "Schließen"
+  },
+  "nav": {
+    "home": "Startseite",
+    "about": "Über mich",
+    "stack": "Stack",
+    "projects": "Projekte",
+    "skills": "Fähigkeiten",
+    "contact": "Kontakt",
+    "preferences": "Einstellungen",
+    "appearance": "Erscheinungsbild",
+    "downloadCv": "Meinen Lebenslauf herunterladen",
+    "closeMenu": "Menü schließen",
+    "openMenu": "Menü öffnen",
+    "footerTagline": "Valisoa Portfolio — 2026"
+  },
+  "theme": {
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System",
+    "ariaLabel": "Design: {theme}",
+    "switchLabel": "Design {current} — zu {next} wechseln"
+  },
+  "locales": {
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "mg": "Malagasy"
+  },
+  "localeSwitcher": {
+    "label": "Sprache",
+    "ariaLabel": "Sprache ändern"
+  },
+  "hero": {
+    "subtitle": "Kreativer Entwickler, Informatikstudent im dritten Jahr an der ENI Fianarantsoa. Ich entwickle moderne, leistungsstarke Oberflächen.",
+    "cta": "Meine Projekte ansehen"
+  },
+  "about": {
+    "heading": "Mein <accent>Werdegang und meine Vision</accent>",
+    "greeting": "Hallo, ich bin <accent>Diary Valisoa</accent>",
+    "p1": "Derzeit studiere ich im dritten Jahr <accent>Informatik</accent> mit Schwerpunkt Softwaretechnik und Informationssysteme (ILSI) an der ENI Fianarantsoa. Ich begeistere mich für Softwarearchitektur und moderne Webentwicklung.",
+    "p2": "Mein Ansatz verbindet die Strenge der Datenmodellierung mit einem ausgeprägten ästhetischen Gespür, um flüssige, intuitive und skalierbare Anwendungen zu entwerfen.",
+    "location": "Fianarantsoa, Madagaskar",
+    "degree": "ENI - Studiengang ILSI",
+    "quote": "„Code ist meine Leinwand, React mein Pinsel. Ich liebe es, komplexe Logik in elegante und lebendige Oberflächen zu verwandeln.“"
+  },
+  "stack": {
+    "heading": "Mein <accent>Technologie-Stack</accent>",
+    "description": "Die Technologien und Werkzeuge, die ich täglich nutze, um vollständige, schnelle und skalierbare Webanwendungen zu entwickeln.",
+    "all": "Alle",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databaseTools": "Datenbanken & Tools",
+    "carouselLabel": "Technologien"
+  },
+  "techStack": {
+    "items": {
+      "nextjs": {
+        "badgeTag": "Fullstack-Framework",
+        "description": "App Router, SSR & Server Actions für schnelle Apps."
+      },
+      "react": {
+        "badgeTag": "UI-Bibliothek",
+        "description": "Entwicklung modularer und reaktiver Oberflächen."
+      },
+      "typescript": {
+        "badgeTag": "Sprache",
+        "description": "Typisierte Entwicklung für zuverlässigen, wartbaren Code."
+      },
+      "tailwindcss": {
+        "badgeTag": "Styling",
+        "description": "Utility-First- und responsives individuelles Styling."
+      },
+      "framer-motion": {
+        "badgeTag": "Animation",
+        "description": "Flüssige Mikroanimationen und ansprechende Übergänge."
+      },
+      "shadcn-ui": {
+        "badgeTag": "UI-Komponenten",
+        "description": "Barrierefreie, elegante und wiederverwendbare Komponenten."
+      },
+      "zustand": {
+        "badgeTag": "State-Management",
+        "description": "Flüssige globale Zustandsverwaltung ohne Boilerplate."
+      },
+      "nodejs": {
+        "badgeTag": "Runtime",
+        "description": "Hochleistungsfähige Ausführungsumgebung."
+      },
+      "express": {
+        "badgeTag": "REST-API",
+        "description": "HTTP-Server und modulare API-Architekturen."
+      },
+      "nestjs": {
+        "badgeTag": "Backend-Framework",
+        "description": "Modulare und skalierbare Enterprise-Architektur."
+      },
+      "prisma": {
+        "badgeTag": "TS-ORM",
+        "description": "Typisierte Datenabfragen und vereinfachte Migrationen."
+      },
+      "postgresql": {
+        "badgeTag": "Datenbank",
+        "description": "Robustes relationales DBMS, optimiert für SQL."
+      },
+      "mysql": {
+        "badgeTag": "Datenbank",
+        "description": "Verwaltung und Modellierung relationaler Daten."
+      },
+      "git": {
+        "badgeTag": "Versionierung",
+        "description": "Versionskontrolle und kollaboratives Arbeiten."
+      },
+      "vercel": {
+        "badgeTag": "Hosting",
+        "description": "Kontinuierliche Bereitstellung und Cloud-Infrastruktur."
+      }
+    }
+  },
+  "projectsSection": {
+    "heading": "Meine <accent>Projekte</accent>",
+    "description": "Eine Auswahl von Projekten, in denen ich meine technische Kreativität ausdrücken und komplexe Probleme lösen konnte."
+  },
+  "projects": {
+    "previewUnavailable": "Vorschau nicht verfügbar",
+    "githubLabel": "GitHub-Repository von {title} ansehen",
+    "linkLabel": "Website von {title} ansehen",
+    "details": "Details →",
+    "galleryTitle": "{title} - Galerie",
+    "closeGallery": "Galerie schließen",
+    "screenshotAlt": "{title} Screenshot {index}",
+    "noImages": "Die Bilder dieses Projekts sind noch nicht verfügbar.",
+    "aboutProject": "Über das Projekt",
+    "items": {
+      "restau-manager": {
+        "description": "Bestellverwaltungsanwendung mit komplexer Warenkorblogik.",
+        "longDescription": "Eine umfassende Restaurantslösung mit dynamischer Warenkorbverwaltung, Echtzeit-Synchronisierung von Bestellungen und einem robusten Admin-Dashboard. Entwickelt mit React TS und einer skalierbaren Backend-Architektur."
+      },
+      "lumina": {
+        "description": "Analyse- und Statistikwerkzeug für Verkäufe mit mittlerer Leistung",
+        "longDescription": "Datenvisualisierungsplattform, die Rohzahlen in nutzbare Erkenntnisse verwandelt. Interaktive Diagramme verfolgen Geschäftsleistungen in Echtzeit."
+      },
+      "bibli": {
+        "description": "Intelligentes Bibliotheksverwaltungssystem.",
+        "longDescription": "Vereinfachte Verwaltung von Ausleihen, Rückgaben und Buchbeständen. Enthält eine leistungsstarke Suchmaschine sowie eine feine Verwaltung von Benutzern und Beständen."
+      },
+      "pomodoro-app": {
+        "description": "Produktivitätsverfolgungswerkzeug basierend auf der Pomodoro-Methode.",
+        "longDescription": "Produktivitätsanwendung zur Verwaltung von Arbeits- und Pausensitzungen nach der Pomodoro-Methode. Enthält ein Dashboard mit detaillierten Statistiken, Aufgabenverfolgung und Sitzungsverlauf für ein besseres Zeitmanagement."
+      },
+      "talk-to-talk": {
+        "description": "Push-to-Talk-Web-App, um mit mehreren Nutzern auf derselben Frequenz zu sprechen.",
+        "longDescription": "Echtzeit-Kommunikationsanwendung, mit der mehrere Nutzer sich auf derselben „Frequenz“ verbinden und sofort austauschen können. Funktioniert wie ein modernes Walkie-Talkie mit Sprach- und Texträumen – ideal für Teams, Gamer oder Communities."
+      },
+      "valiha-thesis": {
+        "description": "Plattform zur Aufwertung und semantischen Suche wissenschaftlicher Arbeiten",
+        "longDescription": "Plattform zur Zentralisierung, Indexierung und Aufwertung des madagassischen akademischen Erbes für CIDST Tsimbazaza. Sie sammelt, organisiert und macht alle Forschungsarbeiten und Abschlussarbeiten zugänglich und bietet eine fortschrittliche KI-gestützte semantische Suche zur Erleichterung von Erkundung und Entdeckung."
+      }
+    }
+  },
+  "skills": {
+    "heading": "Fähigkeiten und <accent>Technologien</accent>",
+    "description": "Ein strukturierter Überblick über meine Fachgebiete und die Technologien, die ich täglich einsetze.",
+    "count": "{count} Technologien",
+    "validated": "Stack bestätigt",
+    "categories": {
+      "frontend": {
+        "title": "Frontend & UI",
+        "description": "Moderne SPA/SSR-Architekturen, Designsysteme und hochinteraktive Oberflächen."
+      },
+      "backend": {
+        "title": "Backend & API-Architektur",
+        "description": "Entwurf robuster Server, skalierbarer REST-APIs und ORM-Integrationen."
+      },
+      "database": {
+        "title": "Datenbanken & Tools",
+        "description": "Relationale Datenmodellierung, Versionierung und Cloud-Bereitstellung."
+      }
+    }
+  },
+  "contact": {
+    "heading": "Sprechen wir über <accent>Code</accent>",
+    "description": "Haben Sie ein Projekt im Kopf oder möchten einfach über Technik sprechen? Hinterlassen Sie mir gerne eine Nachricht!",
+    "name": "Name",
+    "email": "E-Mail",
+    "message": "Nachricht",
+    "submit": "Senden",
+    "sending": "Wird gesendet...",
+    "success": "Nachricht erfolgreich gesendet!",
+    "error": "Beim Senden ist ein Fehler aufgetreten."
+  },
+  "footer": {
+    "copyright": "© {year} VALISOA | MIT LEIDENSCHAFT GEMACHT"
+  },
+  "loader": {
+    "pageAbout": "Über mich",
+    "pageStack": "Stack",
+    "pageProjects": "Projekte",
+    "pageSkills": "Fähigkeiten",
+    "pageContact": "Kontakt",
+    "welcome": "Willkommen",
+    "dearDiary": "Liebes Tagebuch,",
+    "belongsTo": "Dieses Tagebuch gehört",
+    "skip": "Überspringen"
+  },
+  "heroDiary": {
+    "ariaLabel": "Tagebuch, das durch meine Projekte blättert: {projects}",
+    "captions": {
+      "lumina": "Verkaufskurve",
+      "restau-manager": "Bestellschein",
+      "bibli": "Bücher im Regal",
+      "pomodoro-app": "Pomodoro-Sitzungen",
+      "talk-to-talk": "Online-Walkie-Talkie",
+      "valiha-thesis": "Suche in Abschlussarbeiten"
+    }
+  },
+  "chat": {
+    "welcome": "Hallo, ich bin der virtuelle Assistent von Diary Valisoa. Stellen Sie mir Fragen zu seinem Werdegang, seinen Fähigkeiten, Projekten oder Kontaktmöglichkeiten.",
+    "suggestions": {
+      "stack": "Was ist dein Haupt-Stack?",
+      "project": "Erzähl mir von deinem Vorzeigeprojekt",
+      "contact": "Wie kann ich dich kontaktieren?"
+    },
+    "errors": {
+      "tooManyRequests": "Der Assistent erhält gerade zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.",
+      "badRequest": "Ihre Nachricht konnte nicht verarbeitet werden. Prüfen Sie ihre Länge (maximal 500 Zeichen) und versuchen Sie es erneut.",
+      "server": "Der Assistent ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
+      "generic": "Bei der Antwort ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+      "tooLong": "Ihre Nachricht darf höchstens 500 Zeichen lang sein.",
+      "emptyResponse": "Der Assistent hat keine Antwort zurückgegeben. Bitte versuchen Sie es erneut.",
+      "noAnswer": "Der Assistent konnte nicht antworten. Bitte versuchen Sie es erneut.",
+      "network": "Der Assistent ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    },
+    "virtualAssistantLabel": "Virtueller Assistent von Diary Valisoa",
+    "assistantOfDiary": "Diarys Assistent",
+    "streaming": "Antwort wird erstellt...",
+    "aiAssistant": "KI-Assistent",
+    "reset": "Unterhaltung zurücksetzen",
+    "conversation": "Unterhaltung",
+    "writing": "Der Assistent schreibt eine Antwort",
+    "quickQuestions": "Schnellfragen",
+    "placeholder": "Schreiben Sie Ihre Nachricht...",
+    "inputLabel": "Ihre Nachricht",
+    "send": "Nachricht senden",
+    "close": "Virtuellen Assistenten schließen",
+    "open": "Virtuellen Assistenten öffnen"
+  }
+}

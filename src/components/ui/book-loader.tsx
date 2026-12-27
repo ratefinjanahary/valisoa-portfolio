@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { EASE, Faces, Lines, paperLeft, paperRight, script } from "./diary-parts";
 
 const STORAGE_KEY = "intro-seen";
@@ -9,7 +10,7 @@ const EXIT = 0.5; // s
 const TOTAL = 3; // s, sortie comprise
 
 // Une page par section du site
-const PAGES = ["À propos", "Stack", "Projets", "Compétences", "Contact"];
+const PAGE_KEYS = ["pageAbout", "pageStack", "pageProjects", "pageSkills", "pageContact"] as const;
 
 type LeafProps = {
   delay: number;
@@ -38,6 +39,7 @@ function Leaf({ delay, duration, from, to, front, back }: LeafProps) {
 }
 
 export default function BookLoader() {
+  const t = useTranslations("loader");
   const [visible, setVisible] = useState(true);
   const reduceMotion = useReducedMotion();
 
@@ -102,21 +104,21 @@ export default function BookLoader() {
               {/* Dernière page */}
               <div className="absolute inset-y-0 right-0 w-1/2">
                 <div className={`${paperRight} flex flex-col items-center justify-center`}>
-                  <span className={`${script.className} text-4xl text-primary`}>Bienvenue</span>
+                  <span className={`${script.className} text-4xl text-primary`}>{t("welcome")}</span>
                 </div>
               </div>
 
               {/* Pages qui défilent */}
-              {PAGES.map((title, i) => (
+              {PAGE_KEYS.map((pageKey, i) => (
                 <Leaf
-                  key={title}
+                  key={pageKey}
                   delay={1.1 + i * 0.2}
                   duration={0.6}
                   from={10 - i}
                   to={2 + i}
                   front={
                     <div className={paperRight}>
-                      <p className={`${script.className} text-2xl text-primary`}>{title}</p>
+                      <p className={`${script.className} text-2xl text-primary`}>{t(pageKey)}</p>
                       <Lines />
                       <p className="absolute bottom-2 right-3 text-xs text-muted-foreground">
                         {i + 1}
@@ -126,7 +128,7 @@ export default function BookLoader() {
                   back={
                     <div className={paperLeft}>
                       <p className={`${script.className} text-xl text-muted-foreground`}>
-                        Cher journal,
+                        {t("dearDiary")}
                       </p>
                       <Lines />
                     </div>
@@ -160,7 +162,7 @@ export default function BookLoader() {
                 back={
                   <div className="flex h-full w-full items-center justify-center rounded-l-lg bg-primary p-2">
                     <div className={`${paperLeft} flex flex-col justify-end`}>
-                      <p className="text-xs text-muted-foreground">Ce journal appartient à</p>
+                      <p className="text-xs text-muted-foreground">{t("belongsTo")}</p>
                       <p className={`${script.className} text-3xl text-foreground`}>
                         Diary Valisoa
                       </p>
@@ -177,7 +179,7 @@ export default function BookLoader() {
             onClick={finish}
             className="absolute bottom-8 right-8 rounded-md border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Passer
+            {t("skip")}
           </button>
         </motion.div>
       )}

@@ -2,18 +2,18 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { projects } from "@/data/projects"; // adapte ce chemin
 import { EASE, Faces, Lines, paperLeft, paperRight, script } from "./diary-parts";
 
 const PAUSE = 1.5; // s de lecture
 const FLIP = 0.8; // s
 
-type Art = { caption: string; viewBox: string; sketch: React.ReactNode };
+type Art = { viewBox: string; sketch: React.ReactNode };
 
-// Une légende et un croquis par id de projet
+// Un croquis par id de projet
 const art: Record<string, Art> = {
   lumina: {
-    caption: "Courbe de ventes",
     viewBox: "48 80 340 166",
     sketch: (
       <>
@@ -24,7 +24,6 @@ const art: Record<string, Art> = {
     ),
   },
   "restau-manager": {
-    caption: "Ticket de commande",
     viewBox: "286 166 168 236",
     sketch: (
       <>
@@ -41,7 +40,6 @@ const art: Record<string, Art> = {
     ),
   },
   bibli: {
-    caption: "Livres sur l’étagère",
     viewBox: "24 270 220 136",
     sketch: (
       <>
@@ -55,7 +53,6 @@ const art: Record<string, Art> = {
     ),
   },
   "pomodoro-app": {
-    caption: "Sessions Pomodoro",
     viewBox: "0 0 200 200",
     sketch: (
       <g fill="none" strokeLinecap="round">
@@ -66,7 +63,6 @@ const art: Record<string, Art> = {
     ),
   },
   "talk-to-talk": {
-    caption: "Talkie-walkie en ligne",
     viewBox: "0 0 200 200",
     sketch: (
       <>
@@ -79,7 +75,6 @@ const art: Record<string, Art> = {
     ),
   },
   "valiha-thesis": {
-    caption: "Recherche dans les mémoires",
     viewBox: "0 0 200 200",
     sketch: (
       <>
@@ -94,11 +89,11 @@ const art: Record<string, Art> = {
 
 type Project = (typeof projects)[number];
 
-function TitlePage({ project }: { project: Project }) {
+function TitlePage({ project, caption }: { project: Project; caption: string }) {
   return (
     <div className={`${paperLeft} overflow-hidden`}>
       <p className={`${script.className} text-[8cqw] leading-tight text-primary`}>{project.title}</p>
-      <p className="text-[max(0.75rem,2.6cqw)] text-muted-foreground">{art[project.id]?.caption}</p>
+      <p className="text-[max(0.75rem,2.6cqw)] text-muted-foreground">{caption}</p>
       <Lines />
     </div>
   );
@@ -119,16 +114,18 @@ export default function HeroDiary() {
   const inView = useInView(ref);
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
+  const t = useTranslations("heroDiary");
   const playing = inView && !reduceMotion;
 
   const current = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const captionFor = (project: Project) => t(`captions.${project.id}`);
 
   return (
     <div
       ref={ref}
       role="img"
-      aria-label={`Journal qui feuillette mes projets : ${projects.map((p) => p.title).join(", ")}`}
+      aria-label={t("ariaLabel", { projects: projects.map((p) => p.title).join(", ") })}
       className="@container w-full max-w-xl px-1.5 pt-1.5 pb-10"
     >
       <div className="relative aspect-10/7 w-full">
@@ -138,7 +135,7 @@ export default function HeroDiary() {
 
         {/* Pages fixes */}
         <div className="absolute inset-y-0 left-0 w-1/2">
-          <TitlePage project={current} />
+          <TitlePage project={current} caption={captionFor(current)} />
         </div>
         <div className="absolute inset-y-0 right-0 w-1/2">
           <SketchPage project={next} />
@@ -156,7 +153,10 @@ export default function HeroDiary() {
             if (playing) setIndex((i) => (i + 1) % projects.length);
           }}
         >
-          <Faces front={<SketchPage project={current} />} back={<TitlePage project={next} />} />
+          <Faces
+            front={<SketchPage project={current} />}
+            back={<TitlePage project={next} caption={captionFor(next)} />}
+          />
         </motion.div>
       </div>
     </div>

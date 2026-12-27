@@ -3,6 +3,7 @@
 import { useState } from "react";
 import SectionWrapper from "../layout/section-wrapper";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import {
   Carousel,
@@ -12,15 +13,27 @@ import {
   CarouselPrevious,
 } from "../ui/carousel";
 import TechBadge from "../ui/tech-badge";
-import { techStack } from "@/data/tech-stack";
+import { techStack, type TechCategory } from "@/data/tech-stack";
+
+type CategoryFilter = "all" | TechCategory;
+
+const CATEGORIES: {
+  id: CategoryFilter;
+  labelKey: "all" | "frontend" | "backend" | "databaseTools";
+}[] = [
+  { id: "all", labelKey: "all" },
+  { id: "Frontend", labelKey: "frontend" },
+  { id: "Backend", labelKey: "backend" },
+  { id: "Database & Outils", labelKey: "databaseTools" },
+];
 
 export default function TechStackSection() {
-  const [activeCategory, setActiveCategory] = useState<string>("Tous");
-
-  const categories = ["Tous", "Frontend", "Backend", "Database & Outils"];
+  const t = useTranslations("stack");
+  const tTech = useTranslations("techStack");
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
 
   // « Tous » affiche toute la stack, les technos principales en premier
-  const filteredTech = activeCategory === "Tous"
+  const filteredTech = activeCategory === "all"
     ? [...techStack].sort((a, b) => Number(Boolean(b.isMain)) - Number(Boolean(a.isMain)))
     : techStack.filter(t => t.category === activeCategory);
 
@@ -39,7 +52,9 @@ export default function TechStackSection() {
             transition={{ duration: 0.5 }}
             className="text-3xl md:text-4xl font-bold tracking-tight text-foreground"
           >
-            Ma Stack <span className="text-primary">Technique</span>
+            {t.rich("heading", {
+              accent: (chunks) => <span className="text-primary">{chunks}</span>,
+            })}
           </motion.h2>
           
           <motion.p
@@ -49,7 +64,7 @@ export default function TechStackSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-muted-foreground text-sm md:text-base mt-2 max-w-xl"
           >
-            Les technologies et outils que j&apos;utilise au quotidien pour concevoir des applications web complètes, rapides et évolutives.
+            {t("description")}
           </motion.p>
         </div>
 
@@ -61,17 +76,17 @@ export default function TechStackSection() {
           transition={{ duration: 0.5 }}
           className="flex flex-wrap gap-1.5 rounded-md bg-card/15 self-start md:self-auto"
         >
-          {categories.map((cat) => (
+          {CATEGORIES.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
               className={`px-6 py-2 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer ${
-                activeCategory === cat
+                activeCategory === cat.id
                   ? "bg-primary/7 text-primary font-semibold scale-[1.02]"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
               }`}
             >
-              {cat}
+              {t(cat.labelKey)}
             </button>
           ))}
         </motion.div>
@@ -87,20 +102,20 @@ export default function TechStackSection() {
         <Carousel
           opts={{ align: "start" }}
           plugins={[WheelGesturesPlugin()]}
-          aria-label="Technologies"
+          aria-label={t("carouselLabel")}
         >
           <CarouselContent className="cursor-grab py-1 active:cursor-grabbing">
             {filteredTech.map((tech) => (
               <CarouselItem
-                key={tech.name}
+                key={tech.id}
                 className={`basis-[85%] sm:basis-[47%] ${desktopBasis}`}
               >
                 <TechBadge
                   name={tech.name}
                   icon={tech.icon}
                   color={tech.color}
-                  badgeTag={tech.badgeTag}
-                  description={tech.description}
+                  badgeTag={tTech(`items.${tech.id}.badgeTag`)}
+                  description={tTech(`items.${tech.id}.description`)}
                   variant="card"
                 />
               </CarouselItem>

@@ -1,0 +1,256 @@
+{
+  "metadata": {
+    "title": "Diary Valisoa",
+    "description": "Portfolio of Diary Valisoa, third-year Computer Science student at ENI Fianarantsoa."
+  },
+  "common": {
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "close": "Close"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "stack": "Stack",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "preferences": "Preferences",
+    "appearance": "Appearance",
+    "downloadCv": "Download my CV",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "footerTagline": "Valisoa Portfolio — 2026"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "ariaLabel": "Theme: {theme}",
+    "switchLabel": "Theme {current} — switch to {next}"
+  },
+  "locales": {
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "mg": "Malagasy"
+  },
+  "localeSwitcher": {
+    "label": "Language",
+    "ariaLabel": "Change language"
+  },
+  "hero": {
+    "subtitle": "Creative developer, third-year Computer Science student at ENI Fianarantsoa. I build modern, high-performance interfaces.",
+    "cta": "View my projects"
+  },
+  "about": {
+    "heading": "My <accent>journey and vision</accent>",
+    "greeting": "Hello, I am <accent>Diary Valisoa</accent>",
+    "p1": "Currently a third-year <accent>Computer Science</accent> student in Software Engineering and Information Systems (ILSI) at ENI Fianarantsoa, I am passionate about software architecture and modern web development.",
+    "p2": "My approach combines the rigor of data modeling with a strong aesthetic sensibility to design fluid, intuitive and scalable applications.",
+    "location": "Fianarantsoa, Madagascar",
+    "degree": "ENI - ILSI Track",
+    "quote": "“Code is my canvas, React my paintbrush. I love turning complex logic into elegant, living interfaces.”"
+  },
+  "stack": {
+    "heading": "My <accent>tech stack</accent>",
+    "description": "The technologies and tools I use every day to build complete, fast and scalable web applications.",
+    "all": "All",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databaseTools": "Database & Tools",
+    "carouselLabel": "Technologies"
+  },
+  "techStack": {
+    "items": {
+      "nextjs": {
+        "badgeTag": "Fullstack Framework",
+        "description": "App Router, SSR & Server Actions for fast apps."
+      },
+      "react": {
+        "badgeTag": "UI Library",
+        "description": "Building modular and reactive interfaces."
+      },
+      "typescript": {
+        "badgeTag": "Language",
+        "description": "Typed development for reliable, maintainable code."
+      },
+      "tailwindcss": {
+        "badgeTag": "Styling",
+        "description": "Utility-first, responsive custom styling."
+      },
+      "framer-motion": {
+        "badgeTag": "Animation",
+        "description": "Smooth micro-animations and engaging transitions."
+      },
+      "shadcn-ui": {
+        "badgeTag": "UI Components",
+        "description": "Accessible, elegant and reusable components."
+      },
+      "zustand": {
+        "badgeTag": "State Management",
+        "description": "Smooth global state management without boilerplate."
+      },
+      "nodejs": {
+        "badgeTag": "Runtime",
+        "description": "High-performance execution environment."
+      },
+      "express": {
+        "badgeTag": "REST API",
+        "description": "HTTP servers and modular API architectures."
+      },
+      "nestjs": {
+        "badgeTag": "Backend Framework",
+        "description": "Modular, scalable enterprise architecture."
+      },
+      "prisma": {
+        "badgeTag": "TS ORM",
+        "description": "Typed data queries and simplified migrations."
+      },
+      "postgresql": {
+        "badgeTag": "Database",
+        "description": "Robust relational DBMS optimized for SQL."
+      },
+      "mysql": {
+        "badgeTag": "Database",
+        "description": "Management and modeling of relational data."
+      },
+      "git": {
+        "badgeTag": "Versioning",
+        "description": "Version control and collaborative work."
+      },
+      "vercel": {
+        "badgeTag": "Hosting",
+        "description": "Continuous deployment and cloud infrastructure."
+      }
+    }
+  },
+  "projectsSection": {
+    "heading": "My <accent>projects</accent>",
+    "description": "A selection of projects where I expressed my technical creativity and solved complex problems."
+  },
+  "projects": {
+    "previewUnavailable": "Preview unavailable",
+    "githubLabel": "View the GitHub repository for {title}",
+    "linkLabel": "View the website for {title}",
+    "details": "Details →",
+    "galleryTitle": "{title} - Gallery",
+    "closeGallery": "Close gallery",
+    "screenshotAlt": "{title} screenshot {index}",
+    "noImages": "Images for this project are not available yet.",
+    "aboutProject": "About the project",
+    "items": {
+      "restau-manager": {
+        "description": "Order management application with complex cart logic.",
+        "longDescription": "A complete restaurant solution including dynamic cart management, real-time order synchronization and a robust admin dashboard. Built with React TS and a scalable backend architecture."
+      },
+      "lumina": {
+        "description": "Medium-performance sales analytics and statistics tool",
+        "longDescription": "A data visualization platform that turns raw numbers into actionable insights. Uses interactive charts to track business performance in real time."
+      },
+      "bibli": {
+        "description": "Smart library management system.",
+        "longDescription": "Simplified management of loans, returns and book inventory. Includes a fast search engine and fine-grained management of users and stock."
+      },
+      "pomodoro-app": {
+        "description": "Productivity tracking tool based on the Pomodoro method.",
+        "longDescription": "Productivity application to manage work and rest sessions using the Pomodoro method. Includes a dashboard with detailed statistics, task completion tracking and session history for better time management."
+      },
+      "talk-to-talk": {
+        "description": "Push-to-talk web app to talk with multiple users on the same frequency.",
+        "longDescription": "Real-time communication app allowing several users to connect on the same “frequency” and exchange instantly. Works like a modern walkie-talkie with voice and text rooms, ideal for teams, gamers or communities."
+      },
+      "valiha-thesis": {
+        "description": "Platform for enhancing and semantically searching academic works",
+        "longDescription": "A platform for centralizing, indexing and showcasing Malagasy academic heritage for CIDST Tsimbazaza. It collects, organizes and makes all research works and theses accessible, while offering advanced AI-powered semantic search to facilitate exploration and discovery."
+      }
+    }
+  },
+  "skills": {
+    "heading": "Skills and <accent>Technologies</accent>",
+    "description": "A structured overview of my areas of expertise and the technologies I use every day.",
+    "count": "{count} Technologies",
+    "validated": "Stack validated",
+    "categories": {
+      "frontend": {
+        "title": "Frontend & UI",
+        "description": "Modern SPA/SSR architectures, design systems and highly interactive interfaces."
+      },
+      "backend": {
+        "title": "Backend & API Architecture",
+        "description": "Designing robust servers, scalable REST APIs and ORM integrations."
+      },
+      "database": {
+        "title": "Databases & Tools",
+        "description": "Relational data modeling, versioning and cloud deployment."
+      }
+    }
+  },
+  "contact": {
+    "heading": "Let’s talk <accent>code</accent>",
+    "description": "Got a project in mind or just want to talk tech? Feel free to leave me a message!",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "submit": "Send",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "An error occurred while sending."
+  },
+  "footer": {
+    "copyright": "© {year} VALISOA | MADE WITH PASSION"
+  },
+  "loader": {
+    "pageAbout": "About",
+    "pageStack": "Stack",
+    "pageProjects": "Projects",
+    "pageSkills": "Skills",
+    "pageContact": "Contact",
+    "welcome": "Welcome",
+    "dearDiary": "Dear diary,",
+    "belongsTo": "This journal belongs to",
+    "skip": "Skip"
+  },
+  "heroDiary": {
+    "ariaLabel": "Journal flipping through my projects: {projects}",
+    "captions": {
+      "lumina": "Sales curve",
+      "restau-manager": "Order ticket",
+      "bibli": "Books on the shelf",
+      "pomodoro-app": "Pomodoro sessions",
+      "talk-to-talk": "Online walkie-talkie",
+      "valiha-thesis": "Thesis search"
+    }
+  },
+  "chat": {
+    "welcome": "Hello, I am Diary Valisoa’s virtual assistant. Ask me anything about his background, skills, projects or how to contact him.",
+    "suggestions": {
+      "stack": "What is your main stack?",
+      "project": "Tell me about your flagship project",
+      "contact": "How can I contact you?"
+    },
+    "errors": {
+      "tooManyRequests": "The assistant is receiving too many requests right now. Please try again in a moment.",
+      "badRequest": "Your message could not be processed. Check its length (500 characters maximum) and try again.",
+      "server": "The assistant is temporarily unavailable. Please try again later.",
+      "generic": "An error occurred while getting the response. Please try again.",
+      "tooLong": "Your message must not exceed 500 characters.",
+      "emptyResponse": "The assistant did not return a response. Please try again.",
+      "noAnswer": "The assistant could not answer. Please try again.",
+      "network": "Unable to reach the assistant. Check your connection and try again."
+    },
+    "virtualAssistantLabel": "Diary Valisoa’s virtual assistant",
+    "assistantOfDiary": "Diary’s Assistant",
+    "streaming": "Replying...",
+    "aiAssistant": "AI Assistant",
+    "reset": "Reset conversation",
+    "conversation": "Conversation",
+    "writing": "The assistant is writing a reply",
+    "quickQuestions": "Quick questions",
+    "placeholder": "Write your message...",
+    "inputLabel": "Your message",
+    "send": "Send message",
+    "close": "Close virtual assistant",
+    "open": "Open virtual assistant"
+  }
+}

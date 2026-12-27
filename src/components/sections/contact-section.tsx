@@ -3,15 +3,18 @@
 import { useState } from "react";
 import SectionWrapper from "../layout/section-wrapper";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { LuMail, LuSend, LuCircleCheck, LuCircleAlert } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils"
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function ContactSection() {
+  const t = useTranslations("contact");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
 
@@ -57,9 +60,13 @@ export default function ContactSection() {
 
         <div className="relative z-10 grid md:grid-cols-2 gap-12">
           <div>
-            <h2 className="text-4xl font-bold mb-6">Parlons <span className="text-primary">Code</span></h2>
+            <h2 className="text-4xl font-bold mb-6">
+              {t.rich("heading", {
+                accent: (chunks) => <span className="text-primary">{chunks}</span>,
+              })}
+            </h2>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Un projet en tête ou simplement envie de discuter technique ? N&apos;hésitez pas à me laisser un message !
+              {t("description")}
             </p>
 
             <div className="space-y-6">
@@ -70,24 +77,30 @@ export default function ContactSection() {
                 tefyniaina11@gmail.com
               </a>
               <div className="flex gap-4 pt-4">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-10 rounded-full border-border hover:border-primary hover:text-primary"
+                <a
+                  href="https://github.com/ratefinjanahary"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="GitHub"
-                  render={<a href="https://github.com/ratefinjanahary" />}
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "icon" }),
+                    "size-10 rounded-full border-border hover:border-primary hover:text-primary"
+                  )}
                 >
                   <FaGithub size={18} aria-hidden="true" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-10 rounded-full border-border hover:border-primary hover:text-primary"
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/TON-PROFIL" // à compléter
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  render={<a href="" />}
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "icon" }),
+                    "size-10 rounded-full border-border hover:border-primary hover:text-primary"
+                  )}
                 >
                   <FaLinkedin size={18} aria-hidden="true" />
-                </Button>
+                </a>
               </div>
             </div>
           </div>
@@ -98,24 +111,24 @@ export default function ContactSection() {
             <input type="hidden" name="_template" value="table" />
             
             <div>
-              <Input type="text" name="name" required placeholder="Nom" className="h-11 bg-muted/40" disabled={isSubmitting} />
+              <Input type="text" name="name" required placeholder={t("name")} className="h-11 bg-muted/40" disabled={isSubmitting} />
             </div>
             <div>
-              <Input type="email" name="email" required placeholder="Email" className="h-11 bg-muted/40" disabled={isSubmitting} />
+              <Input type="email" name="email" required placeholder={t("email")} className="h-11 bg-muted/40" disabled={isSubmitting} />
             </div>
             <div>
-              <Textarea name="message" required placeholder="Message" className="min-h-32 bg-muted/40" disabled={isSubmitting} />
+              <Textarea name="message" required placeholder={t("message")} className="min-h-32 bg-muted/40" disabled={isSubmitting} />
             </div>
             
             <Button type="submit" className="w-full h-11 rounded-lg" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                  Envoi en cours...
+                  {t("sending")}
                 </>
               ) : (
                 <>
-                  Envoyer
+                  {t("submit")}
                   <LuSend size={16} className="ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true" />
                 </>
               )}
@@ -128,7 +141,7 @@ export default function ContactSection() {
               >
                 <Alert variant="success" className="rounded-lg p-3">
                   <LuCircleCheck size={18} aria-hidden="true" />
-                  <AlertDescription className="text-current">Message envoyé avec succès !</AlertDescription>
+                  <AlertDescription className="text-current">{t("success")}</AlertDescription>
                 </Alert>
               </motion.div>
             )}
@@ -140,7 +153,7 @@ export default function ContactSection() {
               >
                 <Alert variant="destructive" className="rounded-lg p-3">
                   <LuCircleAlert size={18} aria-hidden="true" />
-                  <AlertDescription className="text-current">Une erreur est survenue lors de l&apos;envoi.</AlertDescription>
+                  <AlertDescription className="text-current">{t("error")}</AlertDescription>
                 </Alert>
               </motion.div>
             )}
